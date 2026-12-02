@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeRoute — Smart Safety Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🛡️</div>
+        <div><strong>SafeRoute</strong><span>Smart safety navigation</span></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="routes">🗺️ <span>Safe Routes</span></button>
+        <button class="nav-item" data-page="reports">📍 <span>Community Reports</span></button>
+        <button class="nav-item" data-page="guardians">👥 <span>Guardians</span></button>
+        <button class="nav-item" data-page="emergency">🚨 <span>Emergency</span></button>
+        <button class="nav-item" data-page="profile">⚙️ <span>Profile</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><b>Safety system online</b><small>All demo services operational</small></div></div>
+        <button class="demo-reset" id="resetDemo">↻ Reset demo data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">SAFE TRAVEL • DEMO MODE</div>
+          <h1 id="pageTitle">Good evening, Vedant 👋</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="notificationBtn">🔔<span class="badge">3</span></button>
+          <div class="avatar">VB</div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page active">
+        <div class="hero">
+          <div>
+            <span class="pill">● LIVE SAFETY MONITORING</span>
+            <h2>Travel smarter.<br><em>Arrive safer.</em></h2>
+            <p>Compare routes using safety signals, community reports, lighting, traffic and time-of-day risk.</p>
+            <button class="primary" data-page-link="routes">Find a safe route →</button>
+          </div>
+          <div class="hero-visual">
+            <div class="radar"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-sweep"></div><div class="radar-center">🛡️</div></div>
+            <div class="map-pin p1">📍</div><div class="map-pin p2">📍</div><div class="map-pin p3">📍</div>
+          </div>
+        </div>
+
+        <div class="section-head"><div><h3>Safety overview</h3><p>Your current travel environment</p></div><span class="live-label">● LIVE</span></div>
+        <div class="stats-grid">
+          <div class="stat"><span>Current safety score</span><strong>82<span>/100</span></strong><small class="up">↑ 6 points from yesterday</small></div>
+          <div class="stat"><span>Nearby safe zones</span><strong>12</strong><small>Within 3 km</small></div>
+          <div class="stat"><span>Active reports</span><strong id="reportCount">24</strong><small>3 reported today</small></div>
+          <div class="stat"><span>Guardian status</span><strong class="green">Protected</strong><small>2 guardians connected</small></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-title"><div><h3>Nearby safety alerts</h3><p>Community intelligence around you</p></div><button class="text-btn" data-page-link="reports">View all</button></div>
+            <div id="alertList"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><div><h3>Quick actions</h3><p>One tap when it matters</p></div></div>
+            <div class="quick-actions">
+              <button class="quick danger" data-page-link="emergency"><span>🚨</span><b>SOS Emergency</b><small>Alert guardians & get help</small></button>
+              <button class="quick" data-page-link="routes"><span>🧭</span><b>Plan a journey</b><small>Find the safest route</small></button>
+              <button class="quick" data-page-link="reports"><span>📢</span><b>Report an incident</b><small>Help your community</small></button>
+              <button class="quick" data-page-link="guardians"><span>👥</span><b>Check guardians</b><small>Manage trusted contacts</small></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="routes" class="page">
+        <div class="section-head"><div><h2>Safe Route Planner</h2><p>Safety-first route comparison for your journey.</p></div></div>
+        <div class="route-form panel">
+          <div class="input-group"><label>From</label><input id="fromInput" value="VIT Chennai" /></div>
+          <div class="swap">⇄</div>
+          <div class="input-group"><label>Destination</label><input id="toInput" value="Chennai Airport" /></div>
+          <button class="primary" id="findRoutes">Analyze routes</button>
+        </div>
+        <div id="routeResults" class="route-results"></div>
+      </section>
+
+      <section id="reports" class="page">
+        <div class="section-head"><div><h2>Community Safety Reports</h2><p>Real-time crowdsourced safety intelligence.</p></div><button class="primary" id="openReport">＋ Report incident</button></div>
+        <div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="lighting">Poor lighting</button><button class="filter" data-filter="suspicious">Suspicious activity</button><button class="filter" data-filter="traffic">Traffic</button></div>
+        <div id="reportsGrid" class="reports-grid"></div>
+      </section>
+
+      <section id="guardians" class="page">
+        <div class="section-head"><div><h2>Guardian Network</h2><p>People you trust can receive journey and emergency alerts.</p></div><button class="primary" id="addGuardian">＋ Add guardian</button></div>
+        <div class="guardian-banner"><div class="shield">🛡️</div><div><b>Guardian protection is ON</b><p>Your active journey can be shared automatically with trusted contacts.</p></div><label class="switch"><input id="guardianToggle" type="checkbox" checked><span></span></label></div>
+        <div id="guardianList" class="guardian-list"></div>
+      </section>
+
+      <section id="emergency" class="page">
+        <div class="emergency-page">
+          <div class="sos-card">
+            <div class="sos-orbit"></div>
+            <span>EMERGENCY ASSISTANCE</span>
+            <h2>Need help?</h2>
+            <p>Pressing SOS starts the demo emergency protocol: guardians are alerted, your location is shared, and a nearby help center is shown.</p>
+            <button id="sosBtn" class="sos-btn">SOS</button>
+            <small>Demo mode — no real emergency call is placed.</small>
+          </div>
+          <div class="panel emergency-info">
+            <h3>Emergency protocol</h3>
+            <div class="protocol"><b>01</b><span><strong>Alert guardians</strong><small>Send your current location and emergency message.</small></span></div>
+            <div class="protocol"><b>02</b><span><strong>Share location</strong><small>Location remains shared during the active emergency.</small></span></div>
+            <div class="protocol"><b>03</b><span><strong>Find nearby help</strong><small>Identify the nearest police, hospital or safe zone.</small></span></div>
+            <div class="help-box"><b>Nearest help center</b><strong>VIT Medical Centre</strong><span>Approx. 1.2 km • Open now</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="page">
+        <div class="section-head"><div><h2>Profile & Settings</h2><p>Customize your SafeRoute experience.</p></div></div>
+        <div class="profile-grid">
+          <div class="panel profile-card"><div class="big-avatar">VB</div><h3>Vedant Bidkar</h3><p>Traveler • VIT Chennai</p><span class="verified">✓ Verified profile</span></div>
+          <div class="panel settings">
+            <h3>Preferences</h3>
+            <label class="setting"><span><b>Share journey with guardians</b><small>Automatically share active trips.</small></span><input type="checkbox" checked></label>
+            <label class="setting"><span><b>Safety alerts</b><small>Receive nearby incident warnings.</small></span><input type="checkbox" checked></label>
+            <label class="setting"><span><b>Prefer safer routes</b><small>Prioritize safety over shortest distance.</small></span><input type="checkbox" checked></label>
+            <label class="setting"><span><b>Community notifications</b><small>Updates about reports near you.</small></span><input type="checkbox"></label>
+          </div>
+        </div>
+      </section>
+
+      <footer>SafeRoute • Smart Safety Navigation • Demo application</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal">
+      <button class="close" data-close>×</button><h2>Report an incident</h2><p>Help other travelers make safer decisions.</p>
+      <label>Incident type<select id="incidentType"><option value="lighting">Poor lighting</option><option value="suspicious">Suspicious activity</option><option value="traffic">Heavy traffic</option></select></label>
+      <label>Location<input id="incidentLocation" value="Near campus main gate" /></label>
+      <label>Description<textarea id="incidentDesc" placeholder="What did you observe?"></textarea></label>
+      <button class="primary full" id="submitReport">Submit report</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="guardianModal">
+    <div class="modal">
+      <button class="close" data-close>×</button><h2>Add guardian</h2><p>Add a trusted person to your safety network.</p>
+      <label>Name<input id="guardianName" placeholder="e.g. Mom" /></label>
+      <label>Phone<input id="guardianPhone" placeholder="+91 98765 43210" /></label>
+      <button class="primary full" id="submitGuardian">Add guardian</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="sosModal">
+    <div class="modal sos-modal"><div class="success-icon">✓</div><h2>Emergency protocol activated</h2><p>Your demo SOS has been triggered.</p><div class="sos-summary"><span>👥 Guardians notified</span><span>📍 Location shared</span><span>🏥 Help center identified</span></div><button class="primary full" data-close>I'm safe / Close</button></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
